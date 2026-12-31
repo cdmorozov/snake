@@ -11,12 +11,12 @@ int main(void) {
 
 
     int dir = 0; // 0 left; 1 right; 2 up; 3 down;
-    int key = getch();
+    int key = 0;
     int x = 0;
     int y = 0;
 
-    int width = 20;
-    int height = 10;
+    int width = 20 - 1;
+    int height = 10 - 1;
 
     timeout(250);
 
@@ -47,4 +47,7 @@ int main(void) {
         mvaddch(y, x, '#');
         refresh();
     }
+
+    endwin();
+    return 0;
 }
