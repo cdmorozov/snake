@@ -23,16 +23,18 @@ int main(void) {
     refresh();
     wrefresh(game);
 
-    timeout(250);
+    timeout(0);
 
     while (key != 'q') {
+        napms(150);
         key = getch();
+        flushinp();
         
         switch (key) {
-            case 'a': dir = 0; break;
-            case 'd': dir = 1; break;
-            case 'w': dir = 2; break;
-            case 's': dir = 3; break;
+            case 'a': if (dir != 1) dir = 0; break;
+            case 'd': if (dir != 0) dir = 1; break;
+            case 'w': if (dir != 3) dir = 2; break;
+            case 's': if (dir != 2) dir = 3; break;
         }
 
         switch (dir) {
@@ -52,6 +54,7 @@ int main(void) {
         box(game, 0, 0); // redrawn every frame
         mvwaddch(game, y, x, '#');
         wrefresh(game);
+        
     }
 
     endwin();
