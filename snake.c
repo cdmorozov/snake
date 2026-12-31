@@ -15,8 +15,13 @@ int main(void) {
     int x = 0;
     int y = 0;
 
-    int width = 20 - 1;
-    int height = 10 - 1;
+    int height = 10;
+    int width = 20;
+
+    WINDOW *game = newwin(height + 2, width + 2, 2, 4);
+
+    refresh();
+    wrefresh(game);
 
     timeout(250);
 
@@ -37,15 +42,16 @@ int main(void) {
             case 3: y++; break;
         }
 
-        if (y < 0) y = height;
-        else if (y > height) y = 0;
+        if (y < 1) y = height;
+        else if (y > height) y = 1;
 
-        if (x < 0) x = width;
-        else if (x > width) x = 0;
+        if (x < 1) x = width;
+        else if (x > width) x = 1;
 
-        erase();
-        mvaddch(y, x, '#');
-        refresh();
+        werase(game);
+        box(game, 0, 0); // redrawn every frame
+        mvwaddch(game, y, x, '#');
+        wrefresh(game);
     }
 
     endwin();
